@@ -1,0 +1,12 @@
+import {makeWorld} from './world.js';
+import {render} from './render.js';
+import {bind} from './input.js';
+import {stage} from './shots.js';
+const q=new URLSearchParams(location.search);
+const seed=parseInt(q.get('seed')||'7',10)||7;
+const el=document.getElementById('app');
+let w=makeWorld(seed);
+if(q.get('shot'))stage(w,q.get('shot'));
+const draw=()=>render(w,el);
+bind(w,draw,()=>{location.search='?seed='+(seed+1)});
+draw();
